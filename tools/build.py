@@ -13,7 +13,8 @@ def main():
     out = [f"/*! core-ui {VERSION} · Tokens, Bausteine, Themes Papier + Modern · gebaut aus src/ und themes/ */"]
     for rel in ORDER:
         out.append(f"\n/* ===== {rel} ===== */\n" + (ROOT / rel).read_text().strip() + "\n")
-    css = "\n".join(out)
+    # Alles in einer Kaskaden-Ebene: Styles der eigenen App gewinnen immer, egal wie spezifisch
+    css = out[0] + "\n@layer core-ui {\n" + "\n".join(out[1:]) + "\n} /* @layer core-ui */\n"
     (ROOT / "dist").mkdir(exist_ok=True)
     (ROOT / "dist/core-ui.css").write_text(css)
     js = (ROOT / "js/core-ui.js").read_text()

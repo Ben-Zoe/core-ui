@@ -42,6 +42,8 @@ Den **Styleguide** mit allen Bausteinen öffnest du direkt im Browser: `stylegui
 
 Einbinden in ein Projekt: Repo als Ordner kopieren, als Git-Submodul einhängen oder nur `dist/` übernehmen.
 
+**Eigene Styles gewinnen immer:** `core-ui.css` liegt komplett in der Kaskaden-Ebene `@layer core-ui`. Jede Regel deiner App (ohne Ebene) überschreibt core-ui, egal wie spezifisch. Nutzt deine App einen Klassennamen von core-ui mit anderer Bedeutung (z. B. `.card`), nimmst du die Vorgaben so zurück: `:where(.card) { all: revert; }`.
+
 ## Theme wählen
 
 | Attribut am `<html>` | Werte |

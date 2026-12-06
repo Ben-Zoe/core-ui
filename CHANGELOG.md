@@ -11,4 +11,5 @@ Erste Version, herausgelöst aus dem Design von Inklang.
 - **Bausteine:** Seitenrahmen, Karten, Knöpfe, Icon-Knöpfe, Segmentschalter, Chips, Eingabefelder, Einstellungszeilen, Schalter, Regler, Navigation (Handy unten, Desktop oben), Hinweise, Abzeichen, Tags, Kennzahl-Kacheln, große Kennzahl, Listen, Fortschritt, Balken, Tabellen, Diagramm-Stil, Legenden.
 - **JavaScript `CoreUI`:** Theme setzen und merken (ohne Aufblitzen), Navigation aus einer Liste, Toast, Tooltip, Sperrbildschirm mit Schrittliste, glatte Diagrammkurve, Icons, DOM-Helfer, Füllstand für Regler.
 - **Styleguide** unter `styleguide/index.html` mit Umschalter für Theme und Hell/Dunkel.
+- **Kaskaden-Ebene:** `dist/core-ui.css` liegt in `@layer core-ui`, damit Styles der App immer Vorrang haben.
 - **Build ohne Abhängigkeiten:** `python3 tools/build.py` baut `dist/` und prüft, dass jede benutzte Variable definiert ist.
