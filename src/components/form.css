@@ -1,0 +1,44 @@
+/* core-ui · Formulare: Felder, Einstellungszeilen, Schalter, Regler */
+:is(input[type=text], input[type=password], input[type=number], input[type=search], input[type=email], input[type=url],
+    input[type=time], input[type=date], select, textarea, .input) {
+  padding: 9px 12px; min-width: 0; color: var(--ui-fg);
+  background-color: var(--ui-input-bg); border: var(--ui-bw) solid var(--ui-ctl-line); border-radius: var(--ui-radius-s);
+  transition: border-color .15s, box-shadow .15s;
+}
+:is(input[type=text], input[type=password], input[type=number], input[type=search], input[type=email], input[type=url],
+    input[type=time], input[type=date], select, textarea, .input):focus {
+  outline: none; border-color: var(--ui-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-focus) 22%, transparent);
+}
+textarea { width: 100%; min-height: 6em; resize: vertical; }
+input[type=checkbox]:not(.switch), input[type=radio] { accent-color: var(--ui-accent); width: 18px; height: 18px; }
+.field { display: grid; gap: 6px; margin-top: 12px; }
+.field > span { font-weight: 700; font-size: 15px; }
+.field > small { color: var(--ui-fg-soft); font-size: 14px; }
+
+/* Einstellungszeile: Beschriftung links, Steuerung rechts */
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--ui-line); }
+.row:last-child { border-bottom: 0; }
+.row > label, .row > .label { flex: 1; min-width: 0; }
+.row small { display: block; color: var(--ui-fg-soft); font-size: 14px; }
+
+/* Schalter: <input type="checkbox" class="switch"> */
+.switch { appearance: none; -webkit-appearance: none; flex: none; margin: 0; position: relative; cursor: pointer;
+  width: 50px; height: 30px; border: var(--ui-sw-border); border-radius: 15px; background: var(--ui-sw-off); transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 50%; left: 4px; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%;
+  background: var(--ui-knob); box-shadow: 0 1px 4px var(--ui-shadow-c); transition: transform .15s, background .15s; }
+.switch:checked { background: var(--ui-sw-on); }
+.switch:checked::after { transform: translateX(20px); background: var(--ui-knob-on); }
+.switch:disabled { opacity: .45; cursor: default; }
+
+/* Regler: Fortschritt in --ui-range-fill (--v setzt core-ui.js) */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: none; --v: 50%; }
+input[type=range]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--ui-range-fill) 0 var(--v), var(--ui-track) var(--v)); }
+input[type=range]::-moz-range-track    { height: 5px; border-radius: 3px; background: var(--ui-track); }
+input[type=range]::-moz-range-progress { height: 5px; border-radius: 3px; background: var(--ui-range-fill); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8.5px; border: 0; border-radius: 50%;
+  background: var(--ui-range-knob); box-shadow: 0 2px 8px var(--ui-shadow-c), 0 0 0 1px color-mix(in srgb, var(--ui-fg) 8%, transparent); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--ui-range-knob);
+  box-shadow: 0 2px 8px var(--ui-shadow-c); }
+input[type=range]:disabled { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .switch, .switch::after, .input { transition: none; } }

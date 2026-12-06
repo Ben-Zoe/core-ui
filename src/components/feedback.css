@@ -1,0 +1,54 @@
+/* core-ui · Rückmeldungen: Hinweise, Abzeichen, Toast, Tooltip, Sperrbildschirm */
+.notice { margin-top: 16px; padding: 11px 14px; border-radius: var(--ui-radius-s);
+  border: 1px solid color-mix(in srgb, var(--ui-danger) 30%, transparent); border-left: var(--ui-notice-edge) solid var(--ui-danger);
+  background: color-mix(in srgb, var(--ui-danger) 9%, transparent); }
+.notice.warn { border-color: color-mix(in srgb, var(--ui-warn) 35%, transparent); border-left-color: var(--ui-warn);
+  background: color-mix(in srgb, var(--ui-warn) 10%, transparent); }
+.notice.ok   { border-color: color-mix(in srgb, var(--ui-ok) 30%, transparent); border-left-color: var(--ui-ok);
+  background: color-mix(in srgb, var(--ui-ok) 9%, transparent); }
+.notice.info { border-color: var(--ui-surface-line); border-left-color: var(--ui-fg-soft); background: var(--ui-field); }
+.notice > b:first-child { display: block; }
+
+.badge { display: inline-block; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ui-danger); color: #fff;
+  font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; vertical-align: middle; }
+.badge.dot { min-width: 10px; width: 10px; height: 10px; padding: 0; }
+.tag { display: inline-block; padding: 2px 9px; font-size: 13px; font-weight: 700; border-radius: var(--ui-pill);
+  border: 1px solid var(--ui-line); color: var(--ui-fg-soft); }
+.tag.accent { border-color: transparent; background: color-mix(in srgb, var(--ui-accent) 14%, transparent); color: var(--ui-accent); }
+
+.ui-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40; transform: translate(-50%, 8px);
+  max-width: calc(100% - 32px); padding: 10px 20px; font-weight: 700; background: var(--ui-fg); color: var(--ui-on-fg);
+  border-radius: var(--ui-pill); box-shadow: var(--ui-shadow-l); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.ui-toast.show { opacity: 1; transform: translate(-50%, 0); }
+body:has(> .tabs, > header > .tabs) .ui-toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+@media (min-width: 860px) { body:has(> .tabs, > header > .tabs) .ui-toast { bottom: calc(20px + env(safe-area-inset-bottom)); } }
+
+.ui-tip { position: fixed; z-index: 30; pointer-events: none; max-width: 240px; padding: 8px 10px; font-size: 14px; line-height: 1.35;
+  background: var(--ui-fg); color: var(--ui-on-fg); border-radius: min(var(--ui-radius-s), 10px); box-shadow: var(--ui-shadow-l);
+  opacity: 0; transition: opacity .1s; }
+.ui-tip.show { opacity: 1; }
+.ui-tip b { font-size: 16px; }
+.ui-tip .key { display: inline-block; width: 12px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
+
+/* Sperrbildschirm für lange Vorgänge (CoreUI.busy) */
+.ui-busy { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px;
+  background: color-mix(in srgb, var(--ui-bg) 62%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.ui-busy .box { position: relative; overflow: hidden; width: min(470px, 100%); padding: 26px 24px 22px; background: var(--ui-bg);
+  border: var(--ui-bw) solid var(--ui-ctl-line); border-radius: calc(var(--ui-radius) + 4px); box-shadow: var(--ui-shadow-l); }
+.ui-busy h2 { margin: 16px 0 6px; font-size: 23px; }
+.ui-busy p { margin: 0; color: var(--ui-fg-soft); }
+.ui-busy ol { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--ui-line); font-size: 15px; }
+.ui-busy li { display: flex; gap: 8px; padding: 3px 0; color: var(--ui-fg-soft); }
+.ui-busy li::before { content: "✓"; flex: none; width: 1.1em; font-weight: 800; color: var(--ui-ok); }
+.ui-busy li.cur { color: var(--ui-fg); font-weight: 700; }
+.ui-busy li.cur::before { content: "›"; color: var(--ui-accent); animation: ui-blink 1s ease-in-out infinite; }
+.ui-busy li.todo::before { content: "·"; color: var(--ui-fg-soft); }
+.spin { display: block; width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--ui-track); border-top-color: var(--ui-fg);
+  animation: ui-spin .9s linear infinite; }
+.spin.stop { animation: none; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@keyframes ui-blink { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) {
+  .spin, .ui-busy li.cur::before { animation: none; }
+  .ui-toast, .ui-tip { transition: none; }
+}

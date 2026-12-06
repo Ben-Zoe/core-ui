@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="modern" data-scheme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>core-ui · Styleguide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/core-ui.css">
+<link rel="stylesheet" href="../themes/salbei.css">
+<script src="../dist/core-ui.js"></script>
+<style>
+  /* nur für diese Seite */
+  .sg-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 10px; }
+  .swatches { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .sw { font-size: 13px; }
+  .sw i { display: block; height: 44px; border-radius: var(--ui-radius-s); border: 1px solid var(--ui-line); margin-bottom: 6px; }
+  .sw code { display: block; color: var(--ui-fg-soft); font-size: 12px; }
+  pre { margin: 10px 0 0; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5;
+        background: var(--ui-field); border: 1px solid var(--ui-line); border-radius: var(--ui-radius-s); }
+  .art-ph { width: 48px; height: 48px; flex: none; border-radius: min(var(--ui-radius-s), 8px); }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+
+<main class="wrap">
+  <h1 class="page-title">core-ui</h1>
+  <p class="lede">Alle Bausteine auf einen Blick. Stil und Hell/Dunkel lassen sich oben umschalten, jeder Baustein folgt nur den Tokens des Themes.</p>
+  <div class="sg-head">
+    <div class="seg" id="themeSeg" role="group" aria-label="Stil"></div>
+    <div class="seg" id="schemeSeg" role="group" aria-label="Hell oder dunkel">
+      <button type="button" data-s="auto">Auto</button><button type="button" data-s="light">Hell</button><button type="button" data-s="dark">Dunkel</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Farben</h2>
+      <p class="hint">Die wichtigsten Tokens des aktiven Themes.</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section class="card">
+      <h2>Schrift</h2>
+      <div class="page-title" style="margin-top:4px">Seitentitel</div>
+      <p class="lede">Einleitung unter dem Titel, etwas leiser.</p>
+      <h2>Abschnitt</h2>
+      <p style="margin:0 0 6px">Fließtext in Atkinson Hyperlegible, gut lesbar auch klein. <a href="#">Ein Link</a> im Text.</p>
+      <p class="hint">Hinweis: kleinere, leisere Zusatzinfo.</p>
+      <p class="muted tnum" style="margin:0">Zahlen in Tabellenziffern: 1.234 · 56 % · 07:45</p>
+    </section>
+
+    <section class="card">
+      <h2>Knöpfe</h2>
+      <div class="actions">
+        <button class="btn">Speichern</button>
+        <button class="btn secondary">Abbrechen</button>
+        <button class="btn accent">Akzent</button>
+        <button class="btn danger">Löschen</button>
+      </div>
+      <div class="actions">
+        <button class="btn small">Klein</button>
+        <button class="btn secondary small">Klein, zweitrangig</button>
+        <button class="btn" disabled>Gesperrt</button>
+      </div>
+      <div class="demo-row">
+        <button class="icon-btn" aria-label="Suche" data-icon="search"></button>
+        <button class="icon-btn" aria-pressed="true" aria-label="Favorit" data-icon="star"></button>
+        <button class="icon-btn filled" aria-label="Hinzufügen" data-icon="plus"></button>
+        <button class="link-btn">Textknopf</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Auswahl</h2>
+      <div class="seg" role="group"><button aria-pressed="true">Woche</button><button>Monat</button><button>Jahr</button><button>Gesamt</button></div>
+      <div class="demo-row"><div class="seg small" role="group"><a href="#" aria-current="page">Zahlen</a><a href="#">Rückblick</a></div></div>
+      <div class="chips" style="margin-top:14px">
+        <button aria-pressed="true">Alle</button><button>Alben</button><button>Singles</button><button>Podcasts</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Formular</h2>
+      <label class="field"><span>Name</span><input type="text" placeholder="z. B. Wohnzimmer"><small>Wird im Netzwerk angezeigt.</small></label>
+      <label class="field"><span>Auswahl</span><select><option>Papier</option><option>Modern</option></select></label>
+      <div class="row" style="margin-top:8px"><label for="sw1">Automatisch aktualisieren<small>Jede Nacht um 3 Uhr</small></label><input id="sw1" type="checkbox" class="switch" checked></div>
+      <div class="row"><label for="sw2">Nachtmodus</label><input id="sw2" type="checkbox" class="switch"></div>
+      <div class="row"><label for="rg">Lautstärke</label><input id="rg" type="range" min="0" max="100" value="62" style="max-width:55%"></div>
+      <div class="demo-row"><label><input type="checkbox" checked> Merken</label><label><input type="radio" name="r" checked> A</label><label><input type="radio" name="r"> B</label></div>
+    </section>
+
+    <section class="card">
+      <h2>Kennzahlen</h2>
+      <div class="hero"><span class="big">201</span><span class="unit">Std</span><span class="big">21</span><span class="unit">Min</span></div>
+      <p class="hint" style="margin-top:6px">gehört seit Beginn der Aufzeichnung</p>
+      <div class="tiles">
+        <div class="tile"><div class="v">4.981</div><div class="l">Songs gehört</div></div>
+        <div class="tile"><div class="v">271</div><div class="l">verschiedene</div></div>
+        <div class="tile"><div class="v">8,4 %</div><div class="l">übersprungen</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Liste</h2>
+      <ul class="list">
+        <li class="click"><span class="art-ph" style="background:linear-gradient(135deg,var(--ui-c1),var(--ui-accent-2))"></span><div class="t"><b>Lieblingssongs</b><span>Playlist · 412 Songs</span></div><span class="tag accent">Neu</span></li>
+        <li class="click"><span class="art-ph" style="background:var(--ui-c2)"></span><div class="t"><b>Ein sehr langer Podcast-Titel, der abgeschnitten wird</b><span>Folge 112 · 48 Min</span></div></li>
+        <li><span class="art-ph" style="background:var(--ui-track)"></span><div class="t"><b>Ohne Klick</b><span>Nur Anzeige</span></div><span class="muted tnum">3:45</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Hinweise</h2>
+      <div class="notice"><b>Fehler</b>Das Gerät antwortet nicht.</div>
+      <div class="notice warn"><b>Achtung</b>WLAN-Signal schwach.</div>
+      <div class="notice ok"><b>Erledigt</b>Update installiert.</div>
+      <div class="notice info">Neutraler Hinweis ohne Wertung.</div>
+      <div class="demo-row"><span class="tag">Tag</span><span class="tag accent">Akzent</span><span class="badge">28</span><span class="badge dot"></span></div>
+    </section>
+
+    <section class="card">
+      <h2>Fortschritt &amp; Balken</h2>
+      <div class="progress" style="margin-top:8px"><span style="width:42%"></span></div>
+      <div class="bars" style="margin-top:16px">
+        <div class="b"><span class="n">Pop</span><span class="track"><i style="width:82%"></i></span><span class="x">41 %</span></div>
+        <div class="b"><span class="n">Indie</span><span class="track"><i style="width:55%"></i></span><span class="x">27 %</span></div>
+        <div class="b"><span class="n">Jazz</span><span class="track"><i style="width:22%"></i></span><span class="x">11 %</span></div>
+      </div>
+      <table class="table" style="margin-top:16px"><thead><tr><th>Tag</th><th>Musik</th><th>Podcasts</th></tr></thead>
+        <tbody><tr><td>Mo</td><td>3:12</td><td>0:40</td></tr><tr><td>Di</td><td>5:02</td><td>0:00</td></tr></tbody></table>
+    </section>
+
+    <section class="card">
+      <h2>Diagramm</h2>
+      <p class="hint">Linien mit <code>CoreUI.smooth()</code>, Farben aus <code>--ui-c1</code> und <code>--ui-c2</code>. Mit der Maus drüberfahren.</p>
+      <div id="chart"></div>
+      <div class="legend"><span><i style="background:var(--ui-c1)"></i>Musik</span><span><i style="background:var(--ui-c2)"></i>Podcasts</span><span><i class="dash"></i>Schnitt</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Rückmeldung</h2>
+      <p class="hint">Toast, Tooltip und der Sperrbildschirm für lange Vorgänge.</p>
+      <div class="actions">
+        <button class="btn secondary" id="tToast">Toast zeigen</button>
+        <button class="btn secondary" id="tBusy">Sperrbildschirm</button>
+        <button class="btn secondary" id="tTip">Tooltip (drüberfahren)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Eigenes Theme</h2>
+      <p class="hint">Eine CSS-Datei mit Tokens genügt. „Salbei“ oben ist so ein Theme.</p>
+<pre>&lt;link rel="stylesheet" href="core-ui.css"&gt;
+&lt;link rel="stylesheet" href="mein-theme.css"&gt;
+&lt;html data-theme="mein-theme" data-scheme="auto"&gt;
+
+:root[data-theme="mein-theme"] {
+  --ui-bg:     light-dark(#FFF8F0, #1A1410);
+  --ui-fg:     light-dark(#2A1E14, #F3E9DE);
+  --ui-accent: #E0653A;
+  --ui-radius: 14px;
+  /* … alles andere erbt von Papier */
+}</pre>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  const {el, sv, css, icon, theme, toast, tip, busy, smooth} = CoreUI;
+  const THEMES = [["papier", "Papier"], ["modern", "Modern"], ["salbei", "Salbei"]];
+  CoreUI.nav(document.getElementById("nav"), [
+    {href: "#", label: "Start", icon: "home"}, {href: "#musik", label: "Musik", icon: "search"},
+    {href: "#neu", label: "Neu", icon: "star", badge: 3}, {href: "#statistik", label: "Statistik", icon: "chart"},
+    {href: "#system", label: "System", icon: "gear", end: true},
+  ], {current: "#statistik"});
+  document.querySelectorAll("[data-icon]").forEach((b) => b.innerHTML = icon(b.dataset.icon));
+
+  // Umschalter
+  const tSeg = document.getElementById("themeSeg"), sSeg = document.getElementById("schemeSeg");
+  THEMES.forEach(([id, name]) => { const b = el("button", null, name); b.type = "button"; b.dataset.t = id; tSeg.append(b); });
+  const params = new URLSearchParams(location.search);
+  if (params.get("theme") || params.get("scheme")) theme.set({theme: params.get("theme") || theme.get().theme, scheme: params.get("scheme") || "auto"}, {persist: false});
+  const mark = () => {
+    const l = theme.get();
+    tSeg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === l.theme)));
+    sSeg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === l.scheme)));
+    swatches(); requestAnimationFrame(chart);
+  };
+  tSeg.onclick = (e) => { const b = e.target.closest("button"); if (b) { theme.set({theme: b.dataset.t}); mark(); } };
+  sSeg.onclick = (e) => { const b = e.target.closest("button"); if (b) { theme.set({scheme: b.dataset.s}); mark(); } };
+  theme.onChange(() => requestAnimationFrame(chart));
+
+  // Farbfelder
+  const TOK = ["bg", "fg", "fg-soft", "line", "accent", "accent-2", "accent-3", "danger", "warn", "ok", "c1", "c2"];
+  function swatches() {
+    const box = document.getElementById("swatches"); box.replaceChildren();
+    TOK.forEach((t) => {
+      const d = el("div", "sw"), i = el("i"); i.style.background = `var(--ui-${t})`;
+      d.append(i, el("b", null, t), el("code", null, `--ui-${t}`)); box.append(d);
+    });
+  }
+
+  // Beispieldiagramm
+  const A = [0, 0, 0, 0, 0, 0, 4, 22, 18, 9, 12, 20, 26, 14, 8, 10, 16, 22, 34, 41, 36, 22, 8, 2];
+  const B = [0, 0, 0, 0, 0, 0, 0, 12, 20, 6, 0, 0, 0, 4, 2, 0, 0, 6, 10, 4, 0, 0, 0, 0];
+  const AVG = A.map((v, h) => Math.max(0, v * 0.7 + 3 * Math.sin(h / 3)));
+  function chart() {
+    const box = document.getElementById("chart"); box.replaceChildren();
+    const W = Math.max(280, box.clientWidth), H = 190, pl = 34, pb = 22, pt = 10, pw = W - pl - 4, ph = H - pt - pb;
+    const x = (h) => pl + (h / 23) * pw, y = (v) => pt + ph - (v / 45) * ph, yb = y(0);
+    const s = sv("svg", {class: "chart", viewBox: `0 0 ${W} ${H}`, height: H});
+    const g = sv("g", {class: "grid"});
+    [0, 15, 30, 45].forEach((v) => { g.append(sv("line", {x1: pl, x2: W, y1: y(v), y2: y(v)})); const t = sv("text", {x: pl - 6, y: y(v) + 4, "text-anchor": "end"}); t.textContent = v; s.append(t); });
+    s.prepend(g);
+    [0, 6, 12, 18].forEach((h) => { const t = sv("text", {x: x(h), y: H - 5, "text-anchor": h ? "middle" : "start"}); t.textContent = `${h} Uhr`; s.append(t); });
+    const pts = (arr) => arr.map((v, h) => [x(h), y(v)]);
+    const area = (arr, c, o) => { const p = pts(arr), d = smooth(p, yb); s.append(sv("path", {d: `${d}L${x(23)},${yb}L${x(0)},${yb}Z`, fill: c, opacity: o})); s.append(sv("path", {d, fill: "none", stroke: c, "stroke-width": 2.5})); };
+    area(A, css("--ui-c1"), .22); area(B, css("--ui-c2"), .2);
+    s.append(sv("path", {d: smooth(pts(AVG), yb), fill: "none", stroke: css("--ui-fg-soft"), "stroke-width": 2, "stroke-dasharray": "5 5"}));
+    for (let h = 0; h < 24; h++) {
+      const hit = sv("rect", {class: "hit", x: x(h) - pw / 46, y: pt, width: pw / 23, height: ph});
+      hit.addEventListener("pointermove", (e) => tip.show(hit, (t) => { t.append(el("div", null, `${h}–${h + 1} Uhr`)); tip.row(t, css("--ui-c1"), `${A[h]} Min`, "Musik"); tip.row(t, css("--ui-c2"), `${B[h]} Min`, "Podcasts"); }, e));
+      hit.addEventListener("pointerleave", tip.hide); s.append(hit);
+    }
+    box.append(s);
+  }
+
+  document.getElementById("tToast").onclick = () => toast("Gespeichert");
+  const tb = document.getElementById("tTip");
+  tb.addEventListener("pointerenter", () => tip.show(tb, (t) => { t.append(el("b", null, "Tooltip")); t.append(el("div", null, "folgt dem Theme")); }));
+  tb.addEventListener("pointerleave", tip.hide);
+  document.getElementById("tBusy").onclick = () => {
+    const steps = ["Update herunterladen", "Dateien prüfen", "Neu starten"];
+    let i = 0; busy.show({title: "Update wird installiert", text: "Das dauert etwa eine Minute.", steps, current: 0});
+    const iv = setInterval(() => { i++; if (i < steps.length) busy.update({steps, current: i}); else { clearInterval(iv); busy.done("Fertig – Version 1.2 läuft"); } }, 1200);
+  };
+  mark();
+  addEventListener("resize", () => requestAnimationFrame(chart));
+})();
+</script>
+</body>
+</html>

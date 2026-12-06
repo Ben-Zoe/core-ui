@@ -1,0 +1,82 @@
+/* =====================================================================
+   core-ui · Theme „Papier“ (Standard)
+   Flach wie ein E-Ink-Display: Schwarz auf Papiergrau, harte Kanten,
+   Trennlinien statt Karten. Gilt ohne data-theme oder mit
+   <html data-theme="papier">. Hell/Dunkel über data-scheme.
+   Farben als light-dark(hell, dunkel) – data-scheme schaltet um.
+   ===================================================================== */
+:root {
+  /* Farben */
+  --ui-bg:          light-dark(#EDEEEA, #1D1E1B);
+  --ui-fg:          light-dark(#000000, #EDEEEA);
+  --ui-fg-soft:     light-dark(#55574F, #A3A59C);
+  --ui-on-fg:       light-dark(#EDEEEA, #1D1E1B);   /* Text auf --ui-fg (gefüllte Knöpfe) */
+  --ui-line:        light-dark(#C9CAC5, #3A3B37);
+  --ui-track:       light-dark(#D9DAD5, #393A36);
+  --ui-grid:        light-dark(#D3D4CF, #33342F);
+  --ui-accent:      var(--ui-fg);
+  --ui-accent-2:    var(--ui-fg);
+  --ui-accent-3:    var(--ui-fg);
+  --ui-danger:      light-dark(#C42B1C, #E2483A);
+  --ui-warn:        light-dark(#AD6C14, #BA822C);
+  --ui-ok:          light-dark(#2E7D4F, #5DB27E);
+  --ui-focus:       var(--ui-danger);
+  /* Diagrammfarben (Kontrast gegen --ui-bg geprüft) */
+  --ui-c1:          light-dark(#2E5AAC, #6A92DE);
+  --ui-c2:          light-dark(#AD6C14, #BA822C);
+  /* Flächen */
+  --ui-surface:      transparent;
+  --ui-surface-line: var(--ui-line);
+  --ui-field:        transparent;
+  --ui-hover:        color-mix(in srgb, var(--ui-fg) 6%, transparent);
+  --ui-shadow-c:     transparent;
+  --ui-glow1: transparent; --ui-glow2: transparent; --ui-glow3: transparent;
+
+  /* Form */
+  --ui-font:      "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --ui-radius:    0;
+  --ui-radius-s:  0;
+  --ui-pill:      0;
+  --ui-bw:        2px;          /* Rahmenstärke von Knöpfen, Feldern, Schaltern */
+  --ui-blur:      0px;
+  --ui-shadow:    none;
+  --ui-shadow-l:  0 12px 40px rgba(0, 0, 0, .18);
+
+  /* Bausteine */
+  --ui-card-bg:      transparent;
+  --ui-card-border:  0 solid transparent;
+  --ui-card-rule:    1px solid var(--ui-line);     /* Linie oben, wenn die Karte keinen Rahmen hat */
+  --ui-card-pad:     18px 0 0;
+  --ui-ctl-line:     var(--ui-fg);                 /* Rahmenfarbe von Knöpfen/Feldern */
+  --ui-btn2-bg:      transparent;
+  --ui-input-bg:     transparent;
+  --ui-seg-bg:       transparent;
+  --ui-seg-pad:      0px;
+  --ui-seg-divider:  var(--ui-bw);
+  --ui-sw-border:    var(--ui-bw) solid var(--ui-fg);
+  --ui-sw-off:       transparent;
+  --ui-sw-on:        var(--ui-fg);
+  --ui-knob:         var(--ui-fg-soft);
+  --ui-knob-on:      var(--ui-bg);
+  --ui-range-fill:   var(--ui-track);
+  --ui-range-knob:   var(--ui-fg);
+  --ui-notice-edge:  4px;
+  --ui-tile-bg:      transparent;
+  --ui-tile-bw:      0 0 1px;
+  --ui-tile-pad:     12px 12px 12px 0;
+  --ui-progress-h:     14px;
+  --ui-progress-pad:   2px;
+  --ui-progress-frame: 2px solid var(--ui-fg);
+  --ui-progress-bg:    transparent;
+  --ui-progress-fill:  var(--ui-fg);
+  --ui-bar-fill:       var(--ui-c1);
+  --ui-nav-bw:            0 0 1px;
+  --ui-nav-bg:            transparent;
+  --ui-nav-line:          var(--ui-line);
+  --ui-nav-radius:        0;
+  --ui-nav-active-bg:     transparent;
+  --ui-nav-active-fg:     var(--ui-fg);
+  --ui-nav-underline:     var(--ui-fg);
+  --ui-nav-m-active-bg:   transparent;           /* Handy (untere Leiste) */
+  --ui-nav-m-active-fg:   var(--ui-fg);
+}

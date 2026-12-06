@@ -1,0 +1,9 @@
+{
+  "name": "core-ui",
+  "version": "0.1.0",
+  "description": "Design-Paket (ursprünglich aus Inklang): Tokens, Bausteine und austauschbare Themes (Papier, Modern) für eigene Web-Apps",
+  "private": true,
+  "files": ["dist/", "themes/", "src/", "js/"],
+  "style": "dist/core-ui.css",
+  "main": "dist/core-ui.js"
+}

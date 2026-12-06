@@ -1,0 +1,77 @@
+/* =====================================================================
+   core-ui · Beispiel-Theme „Salbei“ – zugleich die Vorlage für eigene Themes.
+   Nur Tokens, keine eigenen Regeln: Kopieren, umbenennen, Werte ändern,
+   nach dist/core-ui.css einbinden und <html data-theme="salbei"> setzen.
+   Alles, was hier fehlt, erbt das Theme von „Papier“.
+   Farben: light-dark(hell, dunkel).
+   ===================================================================== */
+:root[data-theme="salbei"] {
+  /* Grundfarben */
+  --ui-bg:          light-dark(#F1F3EE, #161A17);
+  --ui-fg:          light-dark(#1B2420, #E8EEE9);
+  --ui-fg-soft:     light-dark(#56635C, #9FB0A6);
+  --ui-on-fg:       light-dark(#F1F3EE, #161A17);
+  --ui-line:        light-dark(#D3DAD3, #2C342F);
+  --ui-track:       light-dark(#DDE3DC, #2F3833);
+  --ui-grid:        light-dark(#DCE2DB, #252C28);
+  --ui-accent:      light-dark(#2F7D5B, #5BC08F);
+  --ui-accent-2:    light-dark(#3E8C8C, #6CC3C0);
+  --ui-accent-3:    light-dark(#C7873A, #E0A458);
+  --ui-danger:      light-dark(#B8432F, #E26A55);
+  --ui-warn:        light-dark(#A86E1C, #D8A048);
+  --ui-ok:          var(--ui-accent);
+  --ui-focus:       var(--ui-accent);
+  --ui-c1:          light-dark(#2F7D5B, #5BC08F);
+  --ui-c2:          light-dark(#A86E1C, #D8A048);
+
+  /* Flächen: weiche Karten ohne Glas */
+  --ui-surface:      light-dark(#FFFFFF, #1D2320);
+  --ui-surface-line: var(--ui-line);
+  --ui-field:        light-dark(#F5F7F3, #232A26);
+  --ui-shadow-c:     light-dark(rgba(30, 50, 40, .07), rgba(0, 0, 0, .35));
+
+  /* Form: leicht gerundet, dünne Rahmen */
+  --ui-radius:   10px;
+  --ui-radius-s: 8px;
+  --ui-pill:     8px;
+  --ui-bw:       1.5px;
+  --ui-shadow:   0 2px 10px var(--ui-shadow-c);
+
+  /* Bausteine */
+  --ui-card-bg:      var(--ui-surface);
+  --ui-card-border:  1px solid var(--ui-surface-line);
+  --ui-card-rule:    1px solid var(--ui-surface-line);
+  --ui-card-pad:     16px 18px;
+  --ui-ctl-line:     var(--ui-line);
+  --ui-btn2-bg:      var(--ui-surface);
+  --ui-input-bg:     var(--ui-field);
+  --ui-seg-bg:       var(--ui-field);
+  --ui-seg-pad:      3px;
+  --ui-seg-divider:  0px;
+  --ui-sw-border:    0 solid transparent;
+  --ui-sw-off:       var(--ui-track);
+  --ui-sw-on:        var(--ui-accent);
+  --ui-knob:         #FFFFFF;
+  --ui-knob-on:      #FFFFFF;
+  --ui-range-fill:   var(--ui-accent);
+  --ui-range-knob:   var(--ui-accent);
+  --ui-notice-edge:  4px;
+  --ui-tile-bg:      var(--ui-surface);
+  --ui-tile-bw:      1px;
+  --ui-tile-pad:     14px;
+  --ui-progress-h:     8px;
+  --ui-progress-pad:   0px;
+  --ui-progress-frame: 0 solid transparent;
+  --ui-progress-bg:    var(--ui-track);
+  --ui-progress-fill:  var(--ui-accent);
+  --ui-bar-fill:       var(--ui-accent);
+  --ui-nav-bg:            var(--ui-surface);
+  --ui-nav-line:          var(--ui-line);
+  --ui-nav-bw:            1px;
+  --ui-nav-radius:        10px;
+  --ui-nav-active-bg:     color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  --ui-nav-active-fg:     var(--ui-accent);
+  --ui-nav-underline:     transparent;
+  --ui-nav-m-active-bg:   color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  --ui-nav-m-active-fg:   var(--ui-accent);
+}

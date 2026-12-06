@@ -1,0 +1,108 @@
+/* =====================================================================
+   core-ui · Theme „Modern“
+   Glas-Karten, Pillen, Akzentfarben und ein weiches Leuchten im
+   Hintergrund. <html data-theme="modern">, Hell/Dunkel über data-scheme.
+   ===================================================================== */
+:root[data-theme="modern"] {
+  --ui-bg:          light-dark(#F3F4F8, #0D0D12);
+  --ui-fg:          light-dark(#15161C, #F2F2EE);
+  --ui-fg-soft:     light-dark(#5D606E, #A5A7B2);
+  --ui-on-fg:       light-dark(#FFFFFF, #0D0D12);
+  --ui-line:        light-dark(rgba(20, 22, 30, .08), rgba(255, 255, 255, .08));
+  --ui-track:       light-dark(rgba(20, 22, 30, .10), rgba(255, 255, 255, .14));
+  --ui-grid:        light-dark(rgba(20, 22, 30, .07), rgba(255, 255, 255, .07));
+  --ui-accent:      #4F7CFF;
+  --ui-accent-2:    #A35CFF;
+  --ui-accent-3:    #22D3B6;
+  --ui-danger:      light-dark(#E5484D, #FF6369);
+  --ui-warn:        light-dark(#D9861A, #F0A63A);
+  --ui-ok:          light-dark(#1F9D6B, #3CCB91);
+  --ui-focus:       var(--ui-accent);
+  --ui-c1:          light-dark(#4F7CFF, #6E8FFF);
+  --ui-c2:          light-dark(#D9861A, #F0A63A);
+  --ui-surface:      light-dark(rgba(255, 255, 255, .74), rgba(255, 255, 255, .055));
+  --ui-surface-line: light-dark(rgba(20, 22, 30, .07), rgba(255, 255, 255, .10));
+  --ui-field:        light-dark(rgba(20, 22, 30, .045), rgba(255, 255, 255, .06));
+  --ui-hover:        light-dark(rgba(20, 22, 30, .05), rgba(255, 255, 255, .06));
+  --ui-shadow-c:     light-dark(rgba(30, 40, 80, .08), rgba(0, 0, 0, .35));
+  --ui-shadow-lc:    light-dark(rgba(30, 40, 80, .16), rgba(0, 0, 0, .55));
+  --ui-glow1:        light-dark(rgba(79, 124, 255, .22), rgba(79, 124, 255, .34));
+  --ui-glow2:        light-dark(rgba(163, 92, 255, .18), rgba(163, 92, 255, .28));
+  --ui-glow3:        light-dark(rgba(34, 211, 182, .12), rgba(34, 211, 182, .16));
+
+  --ui-radius:    18px;
+  --ui-radius-s:  12px;
+  --ui-pill:      999px;
+  --ui-bw:        1px;
+  --ui-blur:      14px;
+  --ui-shadow:    0 8px 30px var(--ui-shadow-c);
+  --ui-shadow-l:  0 18px 50px var(--ui-shadow-lc);
+
+  --ui-card-bg:      var(--ui-surface);
+  --ui-card-border:  1px solid var(--ui-surface-line);
+  --ui-card-rule:    1px solid var(--ui-surface-line);
+  --ui-card-pad:     18px 18px 16px;
+  --ui-ctl-line:     var(--ui-surface-line);
+  --ui-btn2-bg:      var(--ui-surface);
+  --ui-input-bg:     var(--ui-field);
+  --ui-seg-bg:       var(--ui-field);
+  --ui-seg-pad:      3px;
+  --ui-seg-divider:  0px;
+  --ui-sw-border:    0 solid transparent;
+  --ui-sw-off:       var(--ui-track);
+  --ui-sw-on:        var(--ui-accent);
+  --ui-knob:         #FFFFFF;
+  --ui-knob-on:      #FFFFFF;
+  --ui-range-fill:   var(--ui-accent);
+  --ui-range-knob:   #FFFFFF;
+  --ui-notice-edge:  1px;
+  --ui-tile-bg:      var(--ui-surface);
+  --ui-tile-bw:      1px;
+  --ui-tile-pad:     14px;
+  --ui-progress-h:     6px;
+  --ui-progress-pad:   0px;
+  --ui-progress-frame: 0 solid transparent;
+  --ui-progress-bg:    var(--ui-track);
+  --ui-progress-fill:  linear-gradient(90deg, var(--ui-accent), var(--ui-accent-2));
+  --ui-bar-fill:       linear-gradient(90deg, var(--ui-accent), var(--ui-accent-2));
+  --ui-nav-bw:            1px;
+  --ui-nav-bg:            var(--ui-surface);
+  --ui-nav-line:          var(--ui-surface-line);
+  --ui-nav-radius:        999px;
+  --ui-nav-active-bg:     var(--ui-fg);
+  --ui-nav-active-fg:     var(--ui-on-fg);
+  --ui-nav-underline:     transparent;
+  --ui-nav-m-active-bg:   color-mix(in srgb, var(--ui-accent) 13%, transparent);
+  --ui-nav-m-active-fg:   var(--ui-accent);
+}
+
+/* Was sich nicht über Tokens ausdrücken lässt */
+:root[data-theme="modern"] body::before {        /* weiches Leuchten hinter allem */
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none; filter: blur(60px);
+  background: radial-gradient(38% 45% at 18% 20%, var(--ui-glow1), transparent 70%),
+              radial-gradient(40% 50% at 85% 75%, var(--ui-glow2), transparent 70%),
+              radial-gradient(30% 35% at 75% 10%, var(--ui-glow3), transparent 70%);
+}
+:root[data-theme="modern"] :is(.page-title, h1) { letter-spacing: -0.03em; }
+:root[data-theme="modern"] .btn { transition: filter .15s, transform .1s; }
+:root[data-theme="modern"] .btn:hover:not(:disabled) { filter: brightness(1.12); }
+:root[data-theme="modern"] .btn.secondary:hover:not(:disabled) { filter: none; background: var(--ui-hover); }
+:root[data-theme="modern"] .btn:active:not(:disabled) { transform: scale(.97); }
+:root[data-theme="modern"] .hero .big {        /* Kennzahl mit Farbverlauf */
+  background: linear-gradient(90deg, var(--ui-fg), color-mix(in srgb, var(--ui-accent-2) 70%, var(--ui-fg)));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-theme="modern"] .ui-busy .box::before {   /* laufende Linie oben in der Karte */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background-repeat: no-repeat; background-size: 50% 100%;
+  background-image: linear-gradient(90deg, transparent, var(--ui-accent), var(--ui-accent-2), transparent); animation: ui-run 1.6s ease-in-out infinite;
+}
+:root[data-theme="modern"] .ui-busy .spin {
+  border: 0; background: conic-gradient(from 0deg, transparent 0 25%, var(--ui-accent) 60%, var(--ui-accent-2));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+@keyframes ui-run { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="modern"] .btn { transition: none; }
+  :root[data-theme="modern"] .ui-busy .box::before { animation: none; }
+}

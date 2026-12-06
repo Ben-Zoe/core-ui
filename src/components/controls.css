@@ -1,0 +1,43 @@
+/* core-ui · Knöpfe, Segmentschalter, Chips */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px; font-weight: 700; text-decoration: none;
+  background: var(--ui-fg); color: var(--ui-on-fg);
+  border: var(--ui-bw) solid var(--ui-fg); border-radius: var(--ui-pill);
+}
+.btn.secondary { background: var(--ui-btn2-bg); color: var(--ui-fg); border-color: var(--ui-ctl-line); }
+.btn.danger    { background: color-mix(in srgb, var(--ui-danger) 8%, transparent); color: var(--ui-danger);
+                 border-color: color-mix(in srgb, var(--ui-danger) 55%, transparent); }
+.btn.accent    { background: var(--ui-accent); border-color: var(--ui-accent); color: #fff; }
+.btn.small     { padding: 7px 14px; font-size: 15px; }
+.btn:disabled  { opacity: .45; cursor: default; }
+.btn svg       { width: 18px; height: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+.link-btn { background: none; border: 0; padding: 6px 0; color: var(--ui-fg); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+.icon-btn { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; padding: 0;
+  background: none; border: 0; border-radius: 50%; color: var(--ui-fg); }
+.icon-btn:hover:not(:disabled) { background: var(--ui-hover); }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn.filled { background: var(--ui-fg); color: var(--ui-on-fg); }
+.icon-btn[aria-pressed="true"] { color: var(--ui-nav-m-active-fg); background: var(--ui-nav-m-active-bg);
+  box-shadow: inset 0 0 0 var(--ui-seg-divider) var(--ui-fg); }
+
+/* Segmentschalter: <div class="seg"><button aria-pressed="true">…</button>…</div>, auch mit <a aria-current="page"> */
+.seg { display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: calc(var(--ui-seg-pad) * .7);
+  padding: var(--ui-seg-pad); background: var(--ui-seg-bg); border: var(--ui-bw) solid var(--ui-ctl-line); border-radius: var(--ui-pill); }
+.seg > :is(button, a) { flex: none; background: none; border: 0; padding: 8px 14px; font-weight: 700; color: var(--ui-fg);
+  text-decoration: none; white-space: nowrap; border-radius: var(--ui-pill); }
+.seg > :is(button, a) + :is(button, a) { border-left: var(--ui-seg-divider) solid var(--ui-fg); }
+.seg > :is(button, a):hover:not([aria-pressed="true"]):not([aria-current="page"]) { background: var(--ui-hover); }
+.seg > :is([aria-pressed="true"], [aria-current="page"]) { background: var(--ui-fg); color: var(--ui-on-fg); }
+.seg.small > :is(button, a) { padding: 6px 11px; font-size: 15px; }
+
+/* Chips (Filter, Mehrfachauswahl) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips > :is(button, span) { padding: 6px 12px; font-size: 15px; font-weight: 700; color: var(--ui-fg-soft);
+  background: var(--ui-btn2-bg); border: 1.5px solid var(--ui-line); border-radius: var(--ui-pill); }
+.chips > button:hover { color: var(--ui-fg); background: var(--ui-hover); }
+.chips > [aria-pressed="true"] { background: var(--ui-fg); color: var(--ui-on-fg); border-color: var(--ui-fg); }

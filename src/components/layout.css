@@ -1,0 +1,17 @@
+/* core-ui · Seitenaufbau und Karten */
+.wrap { max-width: var(--ui-maxw, 1040px); margin: 0 auto; }
+.page-title { font-size: clamp(32px, 8vw, 44px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin: 24px 0 6px; }
+.lede { color: var(--ui-fg-soft); margin: 0 0 8px; }
+.hint { color: var(--ui-fg-soft); font-size: 15px; margin: 0 0 12px; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ui-col, 300px)), 1fr)); align-items: start; }
+
+/* Karte: in „Papier“ ein Abschnitt mit Linie oben, in „Modern“ eine Glaskarte */
+.card {
+  margin-top: 18px; padding: var(--ui-card-pad);
+  background: var(--ui-card-bg); border: var(--ui-card-border); border-top: var(--ui-card-rule);
+  border-radius: var(--ui-radius); box-shadow: var(--ui-shadow);
+  -webkit-backdrop-filter: blur(var(--ui-blur)); backdrop-filter: blur(var(--ui-blur));
+}
+.card .card { margin-top: 12px; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--ui-field); }
+.card > :first-child { margin-top: 0; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
