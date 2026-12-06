@@ -77,6 +77,7 @@
   --ui-nav-active-bg:     transparent;
   --ui-nav-active-fg:     var(--ui-fg);
   --ui-nav-underline:     var(--ui-fg);
+  --ui-nav-m-bg:          var(--ui-bg);          /* Handy: Hintergrund der unteren Leiste */
   --ui-nav-m-active-bg:   transparent;           /* Handy (untere Leiste) */
   --ui-nav-m-active-fg:   var(--ui-fg);
 }

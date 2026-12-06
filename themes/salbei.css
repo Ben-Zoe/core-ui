@@ -72,6 +72,7 @@
   --ui-nav-active-bg:     color-mix(in srgb, var(--ui-accent) 14%, transparent);
   --ui-nav-active-fg:     var(--ui-accent);
   --ui-nav-underline:     transparent;
+  --ui-nav-m-bg:          var(--ui-surface);
   --ui-nav-m-active-bg:   color-mix(in srgb, var(--ui-accent) 14%, transparent);
   --ui-nav-m-active-fg:   var(--ui-accent);
 }

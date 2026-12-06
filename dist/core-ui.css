@@ -80,6 +80,7 @@
   --ui-nav-active-bg:     transparent;
   --ui-nav-active-fg:     var(--ui-fg);
   --ui-nav-underline:     var(--ui-fg);
+  --ui-nav-m-bg:          var(--ui-bg);          /* Handy: Hintergrund der unteren Leiste */
   --ui-nav-m-active-bg:   transparent;           /* Handy (untere Leiste) */
   --ui-nav-m-active-fg:   var(--ui-fg);
 }
@@ -160,6 +161,7 @@
   --ui-nav-active-bg:     var(--ui-fg);
   --ui-nav-active-fg:     var(--ui-on-fg);
   --ui-nav-underline:     transparent;
+  --ui-nav-m-bg:          color-mix(in srgb, var(--ui-bg) 72%, transparent);
   --ui-nav-m-active-bg:   color-mix(in srgb, var(--ui-accent) 13%, transparent);
   --ui-nav-m-active-fg:   var(--ui-accent);
 }
@@ -353,7 +355,7 @@ input[type=range]:disabled { opacity: .45; }
 }
 .tabs::before { /* Hintergrund als eigene Ebene: backdrop-filter an .tabs würde fixe Kinder einfangen */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: color-mix(in srgb, var(--ui-bg) 78%, transparent);
+  background: var(--ui-nav-m-bg);
   -webkit-backdrop-filter: blur(var(--ui-blur)) saturate(1.3); backdrop-filter: blur(var(--ui-blur)) saturate(1.3);
 }
 .tabs a {

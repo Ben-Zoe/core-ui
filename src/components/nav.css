@@ -8,7 +8,7 @@
 }
 .tabs::before { /* Hintergrund als eigene Ebene: backdrop-filter an .tabs würde fixe Kinder einfangen */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: color-mix(in srgb, var(--ui-bg) 78%, transparent);
+  background: var(--ui-nav-m-bg);
   -webkit-backdrop-filter: blur(var(--ui-blur)) saturate(1.3); backdrop-filter: blur(var(--ui-blur)) saturate(1.3);
 }
 .tabs a {
