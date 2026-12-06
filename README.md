@@ -1,4 +1,4 @@
-# core-ui
+# Core-UI
 
 Ein kleines Design-Paket für eigene Web-Apps: Farben, Schrift, Karten, Knöpfe, Navigation, Formulare, Diagramm-Stil und austauschbare Themes. Ursprünglich das Design von [Inklang](https://github.com/Ben-Zoe/spotify-eink), jetzt eigenständig nutzbar.
 
