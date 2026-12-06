@@ -116,7 +116,8 @@ Wie jeder Baustein im HTML aussieht, zeigt der Quelltext von [`styleguide/index.
 | `CoreUI.busy.show({title, text, steps, current, hint})`, `.update(…)`, `.done(text)`, `.hide()` | Sperrbildschirm für lange Vorgänge mit Schrittliste |
 | `CoreUI.smooth(punkte, yMax)` | glatte, monotone Kurve als SVG-Pfad (keine Überschwinger) |
 | `CoreUI.icon(name)`, `CoreUI.icons` | Strich-Icons: home, search, star, clock, chart, layout, screen, person, gear, sun, moon, check, plus, x |
-| `CoreUI.el(tag, klasse, text)`, `CoreUI.sv(tag, attribute)`, `CoreUI.css("--ui-c1")` | kleine DOM-Helfer |
+| `CoreUI.el(tag, klasse, text)`, `CoreUI.sv(tag, attribute)` | kleine DOM-Helfer |
+| `CoreUI.css("--ui-c1")` | Wert einer Variable; Farben kommen als fertige Farbe zurück (für SVG und Canvas), auch wenn das Theme `light-dark()` nutzt |
 
 Regler (`input[type=range]`) zeigen ihren Füllstand automatisch, sobald `core-ui.js` geladen ist.
 

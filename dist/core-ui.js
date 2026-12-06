@@ -8,7 +8,16 @@
   const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const SVGNS = "http://www.w3.org/2000/svg";
   const sv = (tag, attrs) => { const e = doc.createElementNS(SVGNS, tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); return e; };
-  const css = (name, from) => getComputedStyle(from || root).getPropertyValue(name).trim();
+  /* Wert einer Variable. Farben in light-dark() werden zur tatsächlichen Farbe aufgelöst (für SVG, Canvas …) */
+  let probe;
+  const css = (name, from) => {
+    const raw = getComputedStyle(from || root).getPropertyValue(name).trim();
+    if (!raw.includes("light-dark(")) return raw;
+    if (!probe) { probe = doc.createElement("i"); probe.style.display = "none"; }
+    (from || doc.body || root).append(probe);
+    probe.style.color = `var(${name})`;
+    const c = getComputedStyle(probe).color; probe.remove(); return c || raw;
+  };
 
   /* ---------- Theme ---------- */
   const KEY = "coreui-look";
